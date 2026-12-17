@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essência Serena Ateliê — sabonetes artesanais</title>
+  <meta name="description" content="Sabonetes artesanais que acalmam: 19 sabonetes, 25 essências, sabonetes personalizados e spa dos pés. Encomendas para Foz do Iguaçu pelo WhatsApp.">
+  <meta name="theme-color" content="#1b1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231b1020%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23cfaeea%27/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="src/shared/styles/base.css">
+  <link rel="stylesheet" href="src/features/hero/hero.css">
+  <link rel="stylesheet" href="src/features/catalog/catalog.css">
+  <link rel="stylesheet" href="src/features/essences/essences.css">
+  <link rel="stylesheet" href="src/features/customize/customize.css">
+  <link rel="stylesheet" href="src/features/spa/spa.css">
+  <link rel="stylesheet" href="src/features/atelier/atelier.css">
+  <link rel="stylesheet" href="src/features/how-to-order/how-to-order.css">
+  <link rel="stylesheet" href="src/features/cart/cart.css">
+  <link rel="stylesheet" href="src/features/whatsapp-checkout/whatsapp-checkout.css">
+  <link rel="stylesheet" href="src/features/contact/contact.css">
+</head>
+<body>
+  <main>
+    <section id="inicio" data-slice="hero"></section>
+    <section id="catalogo" class="section" data-slice="catalog" aria-labelledby="catalogo-titulo"></section>
+    <section id="essencias" class="section" data-slice="essences" aria-labelledby="essencias-titulo"></section>
+    <section id="personalize" class="section" data-slice="customize" aria-labelledby="personalize-titulo"></section>
+    <section id="spa" data-slice="spa" aria-labelledby="spa-titulo"></section>
+    <section id="atelie" class="section" data-slice="atelier" aria-labelledby="atelie-titulo"></section>
+    <section id="como-pedir" class="section" data-slice="how-to-order" aria-labelledby="como-pedir-titulo"></section>
+    <section id="contato" data-slice="contact" aria-labelledby="contato-titulo"></section>
+  </main>
+  <footer id="rodape" data-slice="footer"></footer>
+  <div data-slice="cart"></div>
+  <div data-slice="whatsapp-fab"></div>
+  <noscript>
+    <p style="padding:24px">Para montar o pedido é preciso ativar o JavaScript. Você também pode falar direto no WhatsApp: (45) 98813-5368.</p>
+  </noscript>
+  <script src="app.js"></script>
+</body>
+</html>

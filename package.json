@@ -1,0 +1,9 @@
+{
+  "name": "essencia-serena-catalogo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}

@@ -1,0 +1,66 @@
+/* 2 colunas no celular, 3 no tablet/notebook e 6 em tela larga. Com 18 produtos a última linha fechava certinho; com 19 sobra 1 card, e com 24 fecha de novo. */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 20px);
+}
+@media (min-width: 720px) { .catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1500px) { .catalog { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Todo card é igual: foto 3:4 (mesma proporção dos arquivos) preenchendo a moldura, com cantos arredondados. */
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--field);
+}
+
+.tile__art { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; }
+.tile__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.tile:hover .tile__art img { transform: scale(1.04); }
+.tile__soon { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-size: var(--step-small); color: var(--ink-soft); }
+
+/* O corpo cresce para o botão ficar sempre na base, alinhado entre cards da mesma linha. */
+.tile__body { flex: 1; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; align-items: end; gap: 6px 10px; padding: 12px 8px 6px; }
+.tile__name { grid-column: 1 / -1; font-family: var(--font-text); font-weight: 500; font-size: var(--step-lead); letter-spacing: -0.01em; line-height: 1.25; }
+.tile__meta { display: flex; flex-direction: column; font-size: var(--step-small); color: var(--ink-soft); }
+.tile__meta strong { color: var(--ink); font-weight: 600; font-size: var(--step-text); }
+
+.tile__add, .tile__stepper {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 0;
+  font-weight: 600;
+  font-size: var(--step-small);
+}
+.tile__add {
+  padding: 0 22px;
+  background: var(--raised);
+  color: var(--ink);
+  transition: background-color 0.2s, transform 0.2s var(--ease);
+}
+.tile__add:hover { background: var(--plum); }
+.tile__add:active { transform: scale(0.95); }
+
+.tile__stepper { display: inline-flex; align-items: center; background: var(--accent); color: var(--on-accent); }
+.tile__stepper button { width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: inherit; font-size: 1.25rem; line-height: 1; }
+.tile__stepper button:active { transform: scale(0.88); }
+.tile__stepper output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Card estreito (celular, tela larga): preço em cima, botão ocupando a largura toda. */
+@container (max-width: 270px) {
+  .tile__body { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; }
+  .tile__name { font-size: var(--step-text); }
+  .tile__add, .tile__stepper { width: 100%; justify-content: space-between; }
+  .tile__add { justify-content: center; }
+}

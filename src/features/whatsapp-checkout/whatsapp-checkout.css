@@ -1,0 +1,4 @@
+.checkout__name { display: grid; gap: 4px; font-size: var(--step-small); color: var(--ink-soft); }
+.checkout__name input { min-height: 48px; padding: 0 14px; border: 0; background: var(--ground); color: var(--ink); font-size: 1rem; }
+.checkout__send { width: 100%; }
+.checkout__send[aria-disabled='true'] { opacity: 0.45; pointer-events: none; }

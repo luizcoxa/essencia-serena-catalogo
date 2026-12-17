@@ -1,0 +1,133 @@
+.contact { padding: 48px 0 clamp(72px, 8vw, 120px); background: var(--plum); overflow: hidden; }
+
+.strip { margin-bottom: 72px; }
+.strip__track { display: flex; gap: 8px; width: max-content; animation: strip-drift 70s linear infinite; }
+.strip__img { height: 150px; object-fit: cover; flex: none; }
+.r34 { width: 112px; }
+.r11 { width: 150px; }
+.r32 { width: 225px; }
+@keyframes strip-drift { to { transform: translateX(calc(-50% - 4px)); } }
+
+.contact__inner { padding: 0 var(--m); }
+.contact__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; margin-bottom: 40px; }
+.contact h2 { grid-column: 1 / span 7; font-size: var(--step-title); }
+.contact__top p { grid-column: 9 / span 4; font-size: var(--step-lead); line-height: 1.45; color: var(--ink-soft); }
+
+.contact__bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.contact__cell {
+  display: grid; align-content: center; justify-items: center; gap: 4px;
+  min-height: 132px; padding: 16px 20px;
+  background: var(--raised); text-align: center; text-decoration: none;
+  transition: background-color 0.2s, transform 0.25s var(--ease);
+}
+.contact__cell:hover, .contact__cell:focus-visible { background: var(--wine); transform: translateY(-4px); }
+.contact__cell .icon { margin-bottom: 6px; color: var(--accent); }
+.contact__cell span { font-size: var(--step-small); color: var(--ink-soft); }
+.contact__cell strong { font-size: var(--step-lead); font-weight: 600; }
+.contact__cell--action { background: var(--accent); color: var(--on-accent); font-size: var(--step-lead); font-weight: 600; }
+.contact__cell--action:hover, .contact__cell--action:focus-visible { background: var(--accent-hover); }
+
+@media (max-width: 800px) {
+  .strip { margin-bottom: 48px; }
+  .strip__img { height: 110px; }
+  .r34 { width: 83px; } .r11 { width: 110px; } .r32 { width: 165px; }
+  .contact__top { grid-template-columns: 1fr; }
+  .contact h2, .contact__top p { grid-column: 1 / -1; }
+  .contact__top p { font-size: var(--step-text); }
+  .contact__bar { grid-template-columns: 1fr; }
+  .contact__cell { min-height: 96px; }
+}
+
+/* Rodapé de tiles */
+.foot { padding: 8px 8px 96px; background: var(--ground); }
+.foot__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+.foot__tile { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 28px; min-height: 240px; text-decoration: none; }
+
+.foot__tile--brand { grid-column: 1 / span 5; align-items: center; justify-content: center; text-align: center; min-height: 340px; }
+.foot__logo { font-size: clamp(2rem, 3.4vw, 3.25rem); }
+.foot__tile--brand p { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink-soft); }
+
+.foot__tile--nav { grid-column: 6 / span 3; justify-content: flex-start; gap: 10px; min-height: 340px; }
+.foot__tile--nav a { text-decoration: none; font-size: var(--step-lead); font-family: var(--font-display); }
+.foot__tile--nav a:hover { color: var(--accent); }
+
+.foot__tile--social { grid-column: span 2; min-height: 340px; transition: transform 0.25s var(--ease), background-color 0.2s; }
+.foot__tile--social .icon { color: var(--accent); transition: transform 0.35s var(--ease); }
+.foot__tile--social span { display: grid; gap: 4px; font-size: var(--step-small); color: var(--ink-soft); }
+.foot__tile--social strong { font-size: var(--step-text); color: var(--ink); word-break: break-word; }
+.foot__tile--social:hover { transform: translateY(-4px); }
+.foot__tile--social:hover .icon { transform: scale(1.12) rotate(-6deg); }
+.foot__tile--wpp { background: var(--moss); }
+.foot__tile--wpp .icon { color: #5fd38a; }
+
+.foot__tile--cta { grid-column: 1 / span 8; min-height: 200px; background: var(--accent); color: var(--on-accent); transition: background-color 0.2s; }
+.foot__tile--cta:hover { background: var(--accent-hover); }
+.foot__tile--cta span { font-family: var(--font-display); font-size: var(--step-title); line-height: 1; }
+.foot__tile--cta svg { align-self: flex-end; transition: transform 0.3s var(--ease); }
+.foot__tile--cta:hover svg { transform: translate(6px, -6px); }
+
+.foot__tile--legal { grid-column: 9 / span 4; min-height: 200px; }
+.foot__tile--legal p { font-size: var(--step-text); }
+.foot__tile--legal small { font-size: var(--step-small); color: var(--ink-soft); }
+
+@media (max-width: 1000px) {
+  .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .foot__tile { padding: 20px; min-height: 180px; }
+  .foot__tile--brand, .foot__tile--cta, .foot__tile--legal, .foot__tile--nav { grid-column: 1 / -1; min-height: 0; }
+  .foot__tile--brand { padding: 48px 20px; }
+  .foot__tile--social { grid-column: span 1; min-height: 180px; }
+}
+
+/* Botão flutuante do WhatsApp */
+.wpp-fab {
+  position: fixed;
+  right: var(--m);
+  bottom: var(--m);
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); /* flutua sobre a página; taste-skill-ignore */
+  animation: fab-in 0.6s var(--ease) 1.2s both;
+  transition: transform 0.2s var(--ease);
+}
+.wpp-fab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25d366;
+  z-index: -1;
+  animation: fab-ring 3.2s ease-out 2.5s infinite;
+}
+.wpp-fab:hover { transform: scale(1.08); }
+.wpp-fab:active { transform: scale(0.94); }
+@keyframes fab-in { from { transform: translateY(24px) scale(0.6); opacity: 0; } }
+@keyframes fab-ring { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+
+.wpp-bubble {
+  position: fixed;
+  right: calc(var(--m) + 74px);
+  bottom: calc(var(--m) + 8px);
+  z-index: 30;
+  max-width: 240px;
+  padding: 12px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: var(--step-small);
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.wpp-bubble.is-on { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .strip__track, .wpp-fab, .wpp-fab::before { animation: none; }
+}
